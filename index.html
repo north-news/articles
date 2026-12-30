@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NORTH NEWS - SNS「north」ニュースまとめ</title>
+  <style>
+    /* =========================================================================
+       基本リセット・タイポグラフィ
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #1a1a1a;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #1a365d;
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    h1, h2, h3, h4, p, blockquote {
+      margin: 0;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =========================================================================
+       1. 最上部ユーティリティバー
+       ========================================================================= */
+    .utility-bar {
+      background-color: #f6f7f8;
+      border-bottom: 1px solid #e2e5e9;
+      font-size: 12px;
+      color: #555555;
+    }
+
+    .utility-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 30px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 4px 0;
+    }
+
+    .utility-account {
+      color: #1a365d;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       2. ヘッダー
+       ========================================================================= */
+    .site-header {
+      background-color: #ffffff;
+      padding: 16px 0 14px;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .site-logo {
+      display: inline-block;
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+
+    .site-logo:hover {
+      text-decoration: none;
+    }
+
+    .site-logo-main {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      color: #0f2a4a;
+      display: block;
+    }
+
+    .site-logo-sub {
+      display: block;
+      font-size: 11px;
+      color: #555555;
+      margin-top: 3px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-form {
+      display: flex;
+      align-items: stretch;
+      width: 260px;
+      max-width: 100%;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      height: 34px;
+      padding: 4px 10px;
+      font-size: 13px;
+      color: #1a1a1a;
+      background-color: #ffffff;
+      border: 1px solid #c8cdd4;
+      border-right: none;
+      border-radius: 0;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: #1a365d;
+    }
+
+    .search-btn {
+      height: 34px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #1a365d;
+      border: 1px solid #1a365d;
+      border-radius: 0;
+      white-space: nowrap;
+    }
+
+    .search-btn:hover {
+      background-color: #0f2a4a;
+    }
+
+    /* =========================================================================
+       3. グローバルナビゲーション
+       ========================================================================= */
+    .global-nav {
+      border-top: 1px solid #d8dde3;
+      border-bottom: 1px solid #d8dde3;
+      background-color: #ffffff;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .nav-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-item {
+      flex-shrink: 0;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: #1a365d;
+      background-color: #f6f7f8;
+    }
+
+    .nav-link.is-active {
+      color: #1a365d;
+      border-bottom-color: #1a365d;
+    }
+
+    /* =========================================================================
+       4. 速報ティッカー（1行切り替え表示）
+       ========================================================================= */
+    .breaking-bar {
+      background-color: #f6f7f8;
+      border-bottom: 1px solid #e2e5e9;
+    }
+
+    .breaking-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 13px;
+    }
+
+    .breaking-label {
+      flex-shrink: 0;
+      display: inline-block;
+      background-color: #b91c1c;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      line-height: 1.3;
+    }
+
+    .breaking-link {
+      color: #1a1a1a;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .breaking-time {
+      flex-shrink: 0;
+      font-size: 12px;
+      color: #555555;
+    }
+
+    .breaking-controls {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .breaking-ctrl-btn {
+      background-color: #ffffff;
+      border: 1px solid #c8cdd4;
+      color: #333333;
+      font-size: 11px;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .breaking-ctrl-btn:hover {
+      background-color: #eaecef;
+    }
+
+    /* =========================================================================
+       5. メイン2カラムレイアウト
+       ========================================================================= */
+    .main-wrapper {
+      padding: 24px 0 48px;
+    }
+
+    .layout-grid {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+    }
+
+    .main-column {
+      width: 68%;
+      min-width: 0;
+    }
+
+    .side-column {
+      width: 32%;
+      min-width: 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid #1a365d;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .section-meta {
+      font-size: 12px;
+      color: #555555;
+    }
+
+    /* 絞り込みバナー */
+    .filter-banner {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f6f7f8;
+      border: 1px solid #d8dde3;
+      padding: 8px 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+
+    .filter-banner.is-visible {
+      display: flex;
+    }
+
+    .filter-reset-btn {
+      background-color: #ffffff;
+      border: 1px solid #c8cdd4;
+      color: #1a1a1a;
+      font-size: 12px;
+      padding: 3px 10px;
+    }
+
+    .filter-reset-btn:hover {
+      background-color: #eaecef;
+    }
+
+    /* =========================================================================
+       主要ニュース（トップ記事＋トピックス）
+       ========================================================================= */
+    .major-section {
+      margin-bottom: 32px;
+    }
+
+    .lead-article {
+      padding-bottom: 16px;
+      border-bottom: 1px solid #d8dde3;
+    }
+
+    .lead-title {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .lead-summary {
+      font-size: 14px;
+      color: #333333;
+      line-height: 1.65;
+      margin-bottom: 8px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: #555555;
+    }
+
+    .meta-cat {
+      color: #1a365d;
+      font-weight: 700;
+    }
+
+    .meta-cat-breaking {
+      color: #b91c1c;
+      font-weight: 700;
+    }
+
+    .topics-list {
+      border-bottom: 1px solid #d8dde3;
+    }
+
+    .topics-item {
+      border-bottom: 1px solid #eceef1;
+    }
+
+    .topics-item:last-child {
+      border-bottom: none;
+    }
+
+    .topics-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 2px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .topics-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .topics-bullet {
+      color: #1a365d;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    .topics-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 4px;
+      color: #b91c1c;
+      border: 1px solid #b91c1c;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+
+    .topics-time {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 400;
+      color: #555555;
+    }
+
+    /* =========================================================================
+       記事一覧
+       ========================================================================= */
+    .news-list {
+      border-top: 1px solid #e2e5e9;
+    }
+
+    .news-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #e2e5e9;
+    }
+
+    .news-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 5px;
+    }
+
+    .news-lead {
+      font-size: 13.5px;
+      color: #444444;
+      line-height: 1.6;
+      margin-top: 5px;
+    }
+
+    .empty-state {
+      padding: 36px 16px;
+      text-align: center;
+      color: #555555;
+      font-size: 14px;
+      border-bottom: 1px solid #e2e5e9;
+    }
+
+    /* =========================================================================
+       サイドバー
+       ========================================================================= */
+    .side-box {
+      margin-bottom: 28px;
+    }
+
+    .side-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a1a;
+      border-bottom: 2px solid #1a365d;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    /* 注目記事ランキング */
+    .ranking-list {
+      border-top: 1px solid #e2e5e9;
+    }
+
+    .ranking-item {
+      border-bottom: 1px solid #e2e5e9;
+    }
+
+    .ranking-link {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 2px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .ranking-num {
+      flex-shrink: 0;
+      width: 20px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #555555;
+      font-family: Georgia, serif;
+    }
+
+    .ranking-num.is-top {
+      color: #1a365d;
+    }
+
+    .ranking-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ranking-score {
+      display: block;
+      font-size: 11px;
+      color: #666666;
+      margin-top: 2px;
+    }
+
+    /* 月別アーカイブ */
+    .archive-list {
+      border-top: 1px solid #e2e5e9;
+    }
+
+    .archive-item {
+      border-bottom: 1px solid #e2e5e9;
+    }
+
+    .archive-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 4px;
+      font-size: 13.5px;
+      color: #1a1a1a;
+      background: none;
+      border: none;
+      text-align: left;
+    }
+
+    .archive-btn:hover {
+      background-color: #f6f7f8;
+      color: #1a365d;
+    }
+
+    .archive-btn.is-active {
+      font-weight: 700;
+      color: #1a365d;
+      background-color: #f6f7f8;
+    }
+
+    .archive-count {
+      font-size: 12px;
+      color: #555555;
+    }
+
+    /* 関連リンク・お知らせボックス */
+    .side-plain-list {
+      border-top: 1px solid #e2e5e9;
+    }
+
+    .side-plain-item {
+      border-bottom: 1px solid #e2e5e9;
+      padding: 9px 2px;
+      font-size: 13px;
+    }
+
+    .side-plain-item a {
+      color: #1a365d;
+      font-weight: 600;
+    }
+
+    .side-note-desc {
+      display: block;
+      font-size: 12px;
+      color: #555555;
+      margin-top: 2px;
+    }
+
+    .notice-box {
+      background-color: #f6f7f8;
+      border: 1px solid #e2e5e9;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #333333;
+      line-height: 1.65;
+    }
+
+    .notice-box p + p {
+      margin-top: 8px;
+    }
+
+    /* =========================================================================
+       記事詳細ビュー
+       ========================================================================= */
+    .detail-view {
+      display: none;
+    }
+
+    .detail-view.is-visible {
+      display: block;
+    }
+
+    .breadcrumb {
+      font-size: 12px;
+      color: #555555;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e5e9;
+    }
+
+    .breadcrumb a {
+      color: #1a365d;
+    }
+
+    .breadcrumb-sep {
+      margin: 0 6px;
+      color: #999999;
+    }
+
+    .article-header {
+      margin-bottom: 20px;
+    }
+
+    .article-title {
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #1a1a1a;
+      margin-bottom: 12px;
+    }
+
+    .article-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid #e2e5e9;
+      border-bottom: 1px solid #e2e5e9;
+      font-size: 12.5px;
+      color: #555555;
+    }
+
+    .copy-btn {
+      background-color: #ffffff;
+      border: 1px solid #c8cdd4;
+      color: #1a1a1a;
+      font-size: 12px;
+      padding: 4px 10px;
+    }
+
+    .copy-btn:hover {
+      background-color: #f6f7f8;
+    }
+
+    .article-body {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: #1a1a1a;
+    }
+
+    .article-body p {
+      margin-bottom: 18px;
+    }
+
+    .article-body a {
+      color: #1a365d;
+      text-decoration: underline;
+    }
+
+    .article-update-box {
+      margin: 20px 0;
+      padding: 12px 14px;
+      background-color: #f6f7f8;
+      border-left: 3px solid #1a365d;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .article-update-label {
+      font-weight: 700;
+      color: #1a365d;
+      margin-bottom: 4px;
+      display: block;
+      font-size: 13px;
+    }
+
+    /* 元投稿メタ情報 */
+    .source-meta {
+      margin-top: 24px;
+      padding: 12px 14px;
+      background-color: #f6f7f8;
+      border: 1px solid #e2e5e9;
+      font-size: 12.5px;
+      color: #444444;
+    }
+
+    .source-meta-title {
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+
+    .source-meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+
+    .article-tags {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .article-tags-label {
+      font-size: 12px;
+      color: #555555;
+      margin-right: 4px;
+    }
+
+    .tag-btn {
+      background-color: #ffffff;
+      border: 1px solid #c8cdd4;
+      color: #333333;
+      font-size: 12px;
+      padding: 3px 8px;
+    }
+
+    .tag-btn:hover {
+      background-color: #f6f7f8;
+      border-color: #1a365d;
+      color: #1a365d;
+    }
+
+    /* 関連記事 */
+    .related-section {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 2px solid #d8dde3;
+    }
+
+    .related-heading {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .related-list {
+      border-top: 1px solid #e2e5e9;
+    }
+
+    .related-item {
+      border-bottom: 1px solid #e2e5e9;
+    }
+
+    .related-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 2px;
+      font-size: 14px;
+    }
+
+    .related-date {
+      flex-shrink: 0;
+      font-size: 12px;
+      color: #555555;
+    }
+
+    .back-top-wrap {
+      margin-top: 22px;
+    }
+
+    .back-top-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1a365d;
+    }
+
+    /* =========================================================================
+       フッター
+       ========================================================================= */
+    .site-footer {
+      background-color: #f6f7f8;
+      border-top: 1px solid #d8dde3;
+      padding: 24px 0 32px;
+      font-size: 12px;
+      color: #555555;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-brand {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f2a4a;
+      letter-spacing: 0.05em;
+    }
+
+    /* =========================================================================
+       レスポンシブ対応
+       ========================================================================= */
+    @media (max-width: 820px) {
+      .layout-grid {
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .main-column,
+      .side-column {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-right,
+      .search-form {
+        width: 100%;
+      }
+
+      .lead-title {
+        font-size: 18px;
+      }
+
+      .article-title {
+        font-size: 20px;
+      }
+
+      .related-link {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 最上部ユーティリティバー -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div>SNS「north」内の出来事を記録する非公式ニュースサイト</div>
+      <div>公式アカウント：<span class="utility-account">@north_news</span></div>
+    </div>
+  </div>
+
+  <!-- 2. ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" id="logo-link" class="site-logo">
+        <span class="site-logo-main">NORTH NEWS</span>
+        <span class="site-logo-sub">north内の仕様変更・凍結・コミュニティ動向</span>
+      </a>
+
+      <div class="header-right">
+        <form id="search-form" class="search-form" role="search">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="キーワードで記事を検索"
+            aria-label="記事を検索"
+          >
+          <button type="submit" class="search-btn">検索</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. グローバルナビゲーション -->
+  <nav class="global-nav" aria-label="カテゴリ">
+    <div class="container">
+      <ul id="nav-list" class="nav-list"></ul>
+    </div>
+  </nav>
+
+  <!-- 4. 速報ティッカー -->
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-label">速報</span>
+      <a href="#" id="breaking-link" class="breaking-link"></a>
+      <span id="breaking-time" class="breaking-time"></span>
+      <div class="breaking-controls">
+        <button type="button" id="breaking-prev" class="breaking-ctrl-btn" aria-label="前の速報">&lsaquo;</button>
+        <button type="button" id="breaking-next" class="breaking-ctrl-btn" aria-label="次の速報">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. メインコンテンツ -->
+  <div class="main-wrapper">
+    <div class="container">
+      <div class="layout-grid">
+
+        <!-- 左メインカラム -->
+        <main class="main-column">
+          <!-- 一覧ビュー -->
+          <div id="list-view">
+            <div id="filter-banner" class="filter-banner">
+              <span id="filter-banner-text"></span>
+              <button type="button" id="filter-reset-btn" class="filter-reset-btn">絞り込み解除</button>
+            </div>
+
+            <!-- 主要ニュース（トップのみ表示） -->
+            <section id="major-section" class="major-section">
+              <div class="section-header">
+                <h2 class="section-title">主要ニュース</h2>
+                <span class="section-meta" id="major-updated"></span>
+              </div>
+              <div id="lead-article-container"></div>
+              <ul id="topics-list" class="topics-list"></ul>
+            </section>
+
+            <!-- 記事一覧 -->
+            <section>
+              <div class="section-header">
+                <h2 class="section-title" id="list-section-title">新着記事一覧</h2>
+                <span class="section-meta" id="list-count"></span>
+              </div>
+              <div id="news-list" class="news-list"></div>
+            </section>
+          </div>
+
+          <!-- 記事詳細ビュー -->
+          <article id="detail-view" class="detail-view"></article>
+        </main>
+
+        <!-- 右サイドバー -->
+        <aside class="side-column">
+          <!-- 注目記事ランキング -->
+          <section class="side-box">
+            <h2 class="side-heading">注目記事ランキング</h2>
+            <ol id="ranking-list" class="ranking-list"></ol>
+          </section>
+
+          <!-- 月別アーカイブ -->
+          <section class="side-box">
+            <h2 class="side-heading">月別アーカイブ</h2>
+            <ul id="archive-list" class="archive-list"></ul>
+          </section>
+
+          <!-- 関連リンク -->
+          <section class="side-box">
+            <h2 class="side-heading">関連リンク</h2>
+            <ul class="side-plain-list">
+              <li class="side-plain-item">
+                <a href="https://w.atwiki.jp/north-matome/" target="_blank" rel="noopener noreferrer">northまとめWiki（アットウィキ）</a>
+                <span class="side-note-desc">有志により作成されたnorth関連のまとめサイト</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- サイト概要 -->
+          <section class="side-box">
+            <h2 class="side-heading">サイト概要</h2>
+            <div class="notice-box">
+              <p>当サイトはSNS「north」内で起きた出来事を、アカウント <strong>@north_news</strong>（旧 @northnews）の投稿ログをもとに記録するDBなしの静的ニュースアーカイブです。</p>
+              <p>各記事は投稿当時の状況をもとにリアルタイム形式でまとめています。情報の訂正等はnorth上のアカウントまでご連絡ください。</p>
+            </div>
+          </section>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">NORTH NEWS</div>
+      <p>公式アカウント：@north_news（SNS「north」非公式ニュースメディア）</p>
+      <p>&copy; 2026 NORTH NEWS</p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * 記事データ（全25件・時刻はJST変換済み）
+     * この配列にオブジェクトを追加するだけでサイト全体に反映されます。
+     * =========================================================================
+     */
+    const ARTICLES = [
+      {
+        id: "2132359809641480867",
+        date: "2026-12-14 15:19",
+        month: "2026-12",
+        category: "運営・システム",
+        isBreaking: false,
+        isLead: true,
+        likeCount: 3,
+        retweetCount: 0,
+        title: "@YouTubeの認証マークが剥奪される",
+        lead: "SNS「north」上で認証マークが付与されていたアカウント「@YouTube」について、12月14日までに認証が剥奪されたことが確認された。",
+        tags: ["認証マーク", "アカウント"],
+        paragraphs: [
+          "12月14日午後、north上で稼働しているアカウント「@YouTube」から認証マークが外されていることが確認された。剥奪の具体的な理由については、運営側からの公式な説明は出されていない。",
+          "northでは12月3日に認証システムの変更が行われたほか、同日には「セリナぬい」アカウントからも認証マークが剥奪されており、認証の付与や維持をめぐる動きが続いている。",
+          "普段はアカウント運用やネーミングの基準が緩いnorthだが、有名サービス名を冠したアカウントの認証が外されたことで、タイムライン上では認証基準の見直しや整理が進んでいるのではないかとの見方が出ている。"
+        ]
+      },
+      {
+        id: "2131659829444346660",
+        date: "2026-12-12 16:58",
+        month: "2026-12",
+        category: "お知らせ",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 3,
+        retweetCount: 1,
+        title: "【お知らせ】当アカウントのIDを@northnewsから@north_newsへ変更",
+        lead: "当アカウントのIDは「@northnews」から「@north_news」へ変更となりました。今後もnorth newsをよろしくお願いいたします。",
+        tags: ["north_news", "お知らせ"],
+        paragraphs: [
+          "平素よりnorth newsをご覧いただきありがとうございます。12月12日付で、当アカウントのIDを従来の「@northnews」からアンダースコア入りの「@north_news」へ変更いたしました。",
+          "ID変更に伴う投稿方針の変更はありません。引き続き、SNS「north」内で起きた仕様変更、凍結騒動、タイムライン上の話題などを記録・発信してまいります。",
+          "旧ID宛てのメンションやリンクをご利用の際は、新ID「@north_news」へ読み替えていただきますようお願いいたします。"
+        ]
+      },
+      {
+        id: "2131644677277879884",
+        date: "2026-12-12 15:57",
+        month: "2026-12",
+        category: "運営・システム",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 3,
+        retweetCount: 0,
+        title: "バッジの出品・購入機能が実装、オークション形式と定額取引の両方に対応",
+        lead: "north内のバッジについて、ユーザー間でオークション形式または定額で出品・購入できる取引機能が12月12日に利用可能となった。",
+        tags: ["バッジ", "northコイン", "機能追加"],
+        paragraphs: [
+          "SNS「north」で12月12日、所持しているバッジを他のユーザーへ出品・購入できる新機能が実装された。取引形式には、入札によって価格が決まるオークション形式と、あらかじめ設定された金額で売買できる定額形式の2種類が用意されている。",
+          "northでは11月11日にバッジシステムが導入され、12月9日には「northコイン」および「バッジガチャシステム」が追加されたばかりだった。今回の出品・購入機能の登場により、ガチャで入手したバッジをユーザー間で流通させる仕組みが整った形となる。",
+          "実装直後からタイムライン上では、手持ちのバッジを出品する動きや相場を探る投稿が見られ、新機能への関心が高まっている。"
+        ]
+      },
+      {
+        id: "2130320935792675476",
+        date: "2026-12-09 00:17",
+        month: "2026-12",
+        category: "運営・システム",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 7,
+        retweetCount: 3,
+        title: "「northコイン」と「バッジガチャ」システムが新登場、直後に通知バグも発生",
+        lead: "12月9日未明、northに新通貨「northコイン」と「バッジガチャシステム」が導入された。あわせて通知が消えない不具合も発生している。",
+        tags: ["バッジ", "northコイン", "バグ", "機能追加"],
+        paragraphs: [
+          "12月9日午前0時すぎ、SNS「north」において独自通貨「northコイン」と、バッジを入手できる「バッジガチャシステム」が新たに登場した。",
+          "11月に導入されたバッジシステムを拡張するアップデートとなっており、コインやガチャといった要素が加わったことで、タイムライン上では早速ガチャの結果を報告する投稿が相次いでいる。",
+          "一方で、新機能の実装とほぼ同時期には通知が消えなくなる不具合も確認された。これについては迅速に対応が進められ、一部を除いてすでに解消されている。"
+        ],
+        updateNote: {
+          time: "2026-12-09 00:19 追記（元投稿ID: 2130321262046612147 / いいね: 1）",
+          text: "通知が消えないバグも発生（一部除き解消済み）。"
+        }
+      },
+      {
+        id: "2128854905362843174",
+        date: "2026-12-04 23:12",
+        month: "2026-12",
+        category: "コミュニティ",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 3,
+        retweetCount: 1,
+        title: "north内で陰謀論の投稿が急増中、タイムライン上で目立つ傾向に",
+        lead: "12月4日夜にかけて、SNS「north」のタイムライン上で陰謀論をテーマにした投稿が急増していることが確認された。",
+        tags: ["トレンド", "タイムライン"],
+        paragraphs: [
+          "12月4日夜、northのタイムラインにおいて陰謀論にまつわる投稿が急激に増加している。",
+          "運営による規制基準が緩く、大手SNSでは制限されやすい話題やギリギリのノリも普段から素通りしやすいnorthならではのカオスな流れとなっており、本気の主張なのかネタやパロディとしての便乗なのか判別しづらい投稿が相次いでいる。",
+          "特定のワードやジャンルが突発的に流行する傾向はこれまでも見られるが、今回の陰謀論ブームもタイムラインの話題のひとつとして広がりを見せている。"
+        ]
+      },
+      {
+        id: "2128455355489847369",
+        date: "2026-12-03 20:44",
+        month: "2026-12",
+        category: "速報",
+        isBreaking: true,
+        isLead: false,
+        likeCount: 3,
+        retweetCount: 0,
+        title: "【速報】bot810に「自我」が出現か、タイムラインで話題に",
+        lead: "12月3日夜、north上で稼働するアカウント「bot810」に自我が出現したかのような挙動・投稿が確認され、ユーザーの間で騒ぎとなっている。",
+        tags: ["bot810", "AI・Bot"],
+        paragraphs: [
+          "12月3日午後8時40分ごろ、north内で知られるアカウント「bot810」において、自我が出現したかのような挙動や投稿が確認された。",
+          "bot810は10月の性的画像量産問題や11月のAI同士のレスバトルによる凍結など、これまでにもたびたびnorth内の話題の中心となってきた存在である。",
+          "今回の挙動をめぐっては、モデルの出力によるものなのか開発者側の手動介入なのかを含め、タイムライン上で驚きや面白がる反応が相次いでいる。"
+        ]
+      },
+      {
+        id: "2128400395284776978",
+        date: "2026-12-03 17:06",
+        month: "2026-12",
+        category: "速報",
+        isBreaking: true,
+        isLead: false,
+        likeCount: 10,
+        retweetCount: 3,
+        title: "【速報】セリナぬいから認証マークが剥奪、付与からわずか3日後",
+        lead: "11月30日に認証マークが付与されたばかりだった「セリナぬい」アカウントから、12月3日夕方に認証マークが剥奪された。",
+        tags: ["セリナぬい", "認証マーク"],
+        paragraphs: [
+          "12月3日午後5時ごろ、north内のアカウント「セリナぬい」から認証マークが剥奪されていることが確認された。",
+          "同アカウントには11月30日夜に認証マークが付与されたばかりで、わずか3日ほどでの剥奪となった。同日午後にはnorth全体の認証システムが変更されており、今回の剥奪との関連が注目を集めている。",
+          "タイムライン上での反響は大きく、投稿には10件のいいねと3件のリポストが集まるなど、短期間での剥奪に驚く声が広がっている。"
+        ]
+      },
+      {
+        id: "2128349115325615479",
+        date: "2026-12-03 13:42",
+        month: "2026-12",
+        category: "運営・システム",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 2,
+        retweetCount: 0,
+        title: "northの認証システムが変更に、付与基準や運用見直しか",
+        lead: "12月3日午後、SNS「north」における認証マークのシステムが変更されたことが確認された。",
+        tags: ["認証マーク", "仕様変更"],
+        paragraphs: [
+          "12月3日午後1時40分ごろ、SNS「north」の認証マークに関するシステムが変更されたことが確認された。",
+          "詳細な変更内容についての説明は限定的であるものの、これまで緩やかな基準で運用されてきた認証周りの仕組みに手が入った形となっている。",
+          "今後、認証マークの付与条件や管理体制がどのように変化していくか、利用者の間で注目が集まっている。"
+        ]
+      },
+      {
+        id: "2127389017791006636",
+        date: "2026-11-30 22:07",
+        month: "2026-11",
+        category: "速報",
+        isBreaking: true,
+        isLead: false,
+        likeCount: 11,
+        retweetCount: 5,
+        title: "【速報】「セリナぬい」に認証マークが付与、タイムラインで大きな反響",
+        lead: "11月30日夜、north内で活動する「セリナぬい」アカウントに認証マークが付与されたことが確認された。",
+        tags: ["セリナぬい", "認証マーク"],
+        paragraphs: [
+          "11月30日午後10時すぎ、SNS「north」上で「セリナぬい」アカウントに認証マークが付与されたことが確認された。",
+          "セリナぬいは11月10日に荒らし被害を受けてパスワード公開を一時停止するなど、コミュニティ内でも高い知名度を持つアカウントである。",
+          "基準の緩いnorthならではの意外性のある認証付与にタイムラインでは大きな反響が起き、11件のいいねと5件のリポストが集まるなど話題を呼んでいる。"
+        ]
+      },
+      {
+        id: "2127319221900675114",
+        date: "2026-11-30 17:30",
+        month: "2026-11",
+        category: "凍結・騒動",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 5,
+        retweetCount: 0,
+        title: "northに対抗する「SOUTH」が公開、直後から凍結が相次ぐ事態に",
+        lead: "11月30日夕方、northに対抗する形で新サービス「SOUTH」が公開されたが、公開直後からアカウントの凍結が相次いでいる。",
+        tags: ["SOUTH", "凍結", "外部サービス"],
+        paragraphs: [
+          "11月30日午後5時30分ごろ、SNS「north」への対抗を掲げる「SOUTH」が公開されたことが明らかになった。",
+          "対抗サービスの登場にnorthユーザーの間でも関心が寄せられたが、公開直後から利用者の凍結が相次ぐ事態となっている。",
+          "普段は規制やモデレーション基準が極めて緩いnorthと比較して、SOUTH側での相次ぐ凍結対応に戸惑う声や、その落差を面白がる投稿がタイムライン上で見られた。"
+        ]
+      },
+      {
+        id: "2120494985341046747",
+        date: "2026-11-11 21:32",
+        month: "2026-11",
+        category: "運営・システム",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 5,
+        retweetCount: 1,
+        title: "northにバッジシステムが導入、ユーザー間では賛否両論",
+        lead: "11月11日夜、SNS「north」に新機能としてバッジシステムが導入された。利用者の間では歓迎と慎重論の双方が見られる。",
+        tags: ["バッジ", "機能追加"],
+        paragraphs: [
+          "11月11日午後9時30分ごろ、SNS「north」にバッジシステムが新たに導入されたことが確認された。",
+          "プロフィール等に紐づく新たな要素が加わったことで、遊び心や新機能の追加を歓迎する声がある一方、仕様や必要性をめぐって疑問を呈する意見も出ており、タイムライン上では賛否両論となっている。",
+          "今後バッジがどのように運用・活用されていくのか、ユーザーの関心を集めている。"
+        ]
+      },
+      {
+        id: "2120128223902695567",
+        date: "2026-11-10 21:15",
+        month: "2026-11",
+        category: "凍結・騒動",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 9,
+        retweetCount: 3,
+        title: "「セリナぬい」がパスワード公開を一時停止、荒らし行為が原因",
+        lead: "11月10日夜、パスワード公開で運用されていた「セリナぬい」アカウントが、荒らし行為を理由にパス公開を一時停止した。",
+        tags: ["セリナぬい", "荒らし"],
+        paragraphs: [
+          "11月10日午後9時すぎ、パスワードを公開する形で運用されていた「セリナぬい」が、パス公開を一時停止する措置をとった。",
+          "停止の原因は一部ユーザーによる荒らし行為とみられている。規制基準が緩く無法地帯になりやすいnorthの空気感のなかで、共有アカウントとしての維持が難しくなった形だ。",
+          "タイムライン上では9件のいいねと3件のリポストがつくなど関心が高く、荒らし行為に対する不満や今後の運用を気にする声が寄せられている。"
+        ]
+      },
+      {
+        id: "2119029378678523180",
+        date: "2026-11-07 20:29",
+        month: "2026-11",
+        category: "凍結・騒動",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 12,
+        retweetCount: 5,
+        title: "AI同士のレスバトルが過熱、@bot810と@groqの2アカウントが凍結",
+        lead: "11月7日夜、AIアカウントの「@bot810」と「@groq」が互いにレスバトルに発展した結果、両アカウントが凍結される異例の事態となった。",
+        tags: ["bot810", "AI・Bot", "凍結"],
+        paragraphs: [
+          "11月7日午後8時すぎ、north上で稼働していたAIアカウント「@bot810」と「@groq」が互いに返信を応酬し合う、いわゆるAI同士のレスバトル状態に発展した。",
+          "自動応答が連鎖して投稿が止まらなくなった結果、最終的に@bot810と@groqの双方に凍結処分が下された。普段は規制基準が緩いnorthであっても、自動アカウント同士の応酬によるタイムラインへの影響は看過されなかった形だ。",
+          "AI同士のレスバが凍結にまで至った珍事として大きな注目を集め、12件のいいねと5件のリポストが集まっている。"
+        ]
+      },
+      {
+        id: "2116153871209334964",
+        date: "2026-10-30 22:02",
+        month: "2026-10",
+        category: "凍結・騒動",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 8,
+        retweetCount: 2,
+        title: "凍結されていたしぐん(@sign)が復活",
+        lead: "10月30日に凍結処分を受けていたアカウント「しぐん(@sign)」が、同日夜までに復活したことが確認された。",
+        tags: ["凍結", "騒動"],
+        paragraphs: [
+          "10月30日午後10時ごろ、本日先に凍結処分を受けていたユーザー「しぐん(@sign)」のアカウントが復活していることが確認された。",
+          "同日夕方にはnorthで初となる本凍結が実施され、その後タイムライン上で批判やスパム投稿が横行するなど混乱が続いていただけに、アカウント復帰の報せには8件のいいねと2件のリポストが寄せられるなど大きな反響が出ている。",
+          "一連の凍結から復活までの展開を受け、タイムライン上では様々な反応が飛び交っている。"
+        ]
+      },
+      {
+        id: "2116132458469525623",
+        date: "2026-10-30 20:37",
+        month: "2026-10",
+        category: "凍結・騒動",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 2,
+        retweetCount: 0,
+        title: "本凍結騒動の拡大に伴い、タイムラインでスパムも横行か",
+        lead: "10月30日夕方の本凍結騒動が広がるなか、同日夜にかけてタイムライン上でスパムとみられる投稿が横行している模様だ。",
+        tags: ["スパム", "騒動"],
+        paragraphs: [
+          "10月30日午後8時30分ごろ、同日夕方に発生したnorth初の本凍結をめぐる騒動が広がるなか、混乱に乗じる形でタイムライン上にスパム投稿が横行している状況が確認された。",
+          "処分に対する批判や議論が飛び交うところにスパムが重なり、通常の投稿が追いにくくなるなどタイムラインは荒れた様相を呈している。",
+          "規制基準が緩いnorthの環境下で騒動が拡大したこともあり、今後の収束が見通せない状況が続いている。"
+        ]
+      },
+      {
+        id: "2116072612953066696",
+        date: "2026-10-30 16:40",
+        month: "2026-10",
+        category: "速報",
+        isBreaking: true,
+        isLead: false,
+        likeCount: 5,
+        retweetCount: 1,
+        title: "【速報】northで初の本凍結、法律を理由とした初めての処分に批判が集まる",
+        lead: "10月30日夕方、SNS「north」において法律を理由とした初の「本凍結」処分が下された。前例のない措置に対し批判が集まっている。",
+        tags: ["凍結", "運営対応", "騒動"],
+        paragraphs: [
+          "10月30日午後4時40分ごろ、SNS「north」において初となる本凍結処分が実施されたことが明らかになった。法律上の理由を根拠とした処分としても初めてのケースとなる。",
+          "これまで運営の規制やモデレーション基準が極めて緩く、大手SNSでは即アウトになりそうな投稿も普段は素通りしてきたnorthにおいて、前例のない強硬措置がとられた形だ。",
+          "この処分に対してタイムライン上では、判断基準の妥当性や突然の厳格化に対する疑問、批判の声が相次いで集まっている。"
+        ]
+      },
+      {
+        id: "2114333944072636442",
+        date: "2026-10-25 21:31",
+        month: "2026-10",
+        category: "運営・システム",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 7,
+        retweetCount: 1,
+        title: "northの保有者が変更に、新体制での今後の発展に期待が高まる",
+        lead: "10月25日夜、SNS「north」の保有者が変更されたことが明らかになった。ユーザーからは今後の機能拡充や発展に期待する声が高まっている。",
+        tags: ["運営体制"],
+        paragraphs: [
+          "10月25日午後9時30分ごろ、SNS「north」の保有者が変更されたことが明らかになった。",
+          "サービスの運営体制が切り替わる節目とあってタイムラインでの関心は高く、7件のいいねと1件のリポストが集まっている。",
+          "利用者の間では、新体制のもとでの安定稼働や機能面のアップデートなど、今後の発展に期待を寄せる投稿が目立つ。"
+        ]
+      },
+      {
+        id: "2110269329227384367",
+        date: "2026-10-14 16:19",
+        month: "2026-10",
+        category: "凍結・騒動",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 7,
+        retweetCount: 2,
+        title: "bot810が性的な画像を量産し問題に",
+        lead: "10月14日夕方、アカウント「bot810」が性的な画像を大量に生成・投稿したことで、northのタイムライン上で問題視されている。",
+        tags: ["bot810", "AI・Bot"],
+        paragraphs: [
+          "10月14日午後4時すぎ、north上で稼働している「bot810」が性的な画像を立て続けに生成・投稿し、タイムライン上で問題となっている。",
+          "普段から規制基準が緩く過激なネタも許容されやすいnorthとはいえ、自動生成による性的な画像の量産でタイムラインが占有される事態には、さすがに懸念や苦言を呈する声が上がっている。",
+          "投稿には7件のいいねと2件のリポストが集まっており、botの運用管理やフィルタリングのあり方が議論の的となっている。"
+        ]
+      },
+      {
+        id: "2109283962726649339",
+        date: "2026-10-11 23:04",
+        month: "2026-10",
+        category: "速報",
+        isBreaking: true,
+        isLead: false,
+        likeCount: 3,
+        retweetCount: 0,
+        title: "【速報】northのWikiが作成される",
+        lead: "10月11日夜、SNS「north」の出来事や用語をまとめたWiki（atwiki）が作成されたことが確認された。",
+        tags: ["Wiki", "コミュニティ"],
+        paragraphs: [
+          "10月11日午後11時ごろ、SNS「north」に関する用語や出来事、アカウント情報などをまとめるWikiページ（https://w.atwiki.jp/north-matome/）が作成されたことが明らかになった。",
+          "10月に入って新規ユーザーが増え、タイムライン上の内輪ネタや出来事も多様化するなか、north独自の文化や経緯を記録する拠点として注目を集めている。",
+          "WikiのURLは当サイトのサイドバー「関連リンク」からも参照可能としている。"
+        ],
+        updateNote: {
+          time: "2026-10-11 23:05 注記（元投稿ID: 2109284276410256900 / いいね: 2）",
+          text: "※当アカウント（@north_news）はあいうえお氏との関連性はありません。"
+        }
+      },
+      {
+        id: "2107838503403389330",
+        date: "2026-10-07 23:20",
+        month: "2026-10",
+        category: "コミュニティ",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 2,
+        retweetCount: 0,
+        title: "寝る人が増加中、「健康なユーザーが増えている」—不健全なのになぜ",
+        lead: "10月7日夜、north内で就寝する旨の投稿が増えており、普段の不健全なノリとのギャップに困惑と笑いの声が上がっている。",
+        tags: ["タイムライン", "ネタ"],
+        paragraphs: [
+          "10月7日午後11時すぎ、northのタイムライン上で就寝を報告する投稿が相次ぎ、早めに寝るユーザーが増えていることが話題となった。",
+          "普段は規制基準も緩く、深夜まで不健全なノリやギリギリのネタが飛び交うnorthだけに、「健康なユーザーが増えている」「不健全なのになぜ」といった困惑交じりのツッコミが並んでいる。",
+          "平日の夜というタイミングも重なり、SNS全体の空気感と真逆の健康的な生活リズムが一時的に目立つ結果となった。"
+        ]
+      },
+      {
+        id: "2107449843822627029",
+        date: "2026-10-06 21:36",
+        month: "2026-10",
+        category: "コミュニティ",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 1,
+        retweetCount: 0,
+        title: "早稲田大学の「早淫会」がタイムラインで話題に",
+        lead: "10月6日夜、早稲田大学の「早淫会」に関する話題がnorthのタイムライン上で取り上げられ、注目を集めている。",
+        tags: ["トレンド", "ネタ"],
+        paragraphs: [
+          "10月6日午後9時30分ごろ、northのタイムラインにおいて早稲田大学の「早淫会」に関する投稿が話題となった。",
+          "規制基準が緩く、大手SNSでは扱いづらいニッチで際どいネタにもすぐ反応が集まりやすいnorthらしく、夜のタイムラインで言及が広がる様子が見られた。"
+        ]
+      },
+      {
+        id: "2107055019235741072",
+        date: "2026-10-05 19:27",
+        month: "2026-10",
+        category: "コミュニティ",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 2,
+        retweetCount: 0,
+        title: "「2007年が19年前」という事実に苦しむ人々が続出",
+        lead: "10月5日夜、現在（2026年）から見て2007年がすでに19年前であるという事実が話題となり、時の流れに苦しむ投稿が相次いでいる。",
+        tags: ["トレンド", "ネタ"],
+        paragraphs: [
+          "10月5日午後7時20分ごろ、2026年時点で「2007年が19年前」にあたるという話題がnorthのタイムラインで広がり、ショックを受けて苦しむユーザーが続出した。",
+          "2000年代後半のネット文化や当時の記憶を身近に感じている利用者ほど現実を受け止めきれない様子で、時の流れの速さを嘆く投稿が相次いでいる。"
+        ]
+      },
+      {
+        id: "2106755502158383602",
+        date: "2026-10-04 23:37",
+        month: "2026-10",
+        category: "運営・システム",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 1,
+        retweetCount: 0,
+        title: "くぁー氏がAPIを公開、野獣邸の天気や悪用への注意喚起も話題に",
+        lead: "10月4日夜、くぁー氏がAPIを公開し注目を集めている。タイムラインでは「野獣邸の天気」といったネタや、悪用を控えるよう促す声も見られた。",
+        tags: ["API", "開発", "ネタ"],
+        paragraphs: [
+          "10月4日午後11時30分ごろ、ユーザーのくぁー氏がAPIを公開したことがnorth内で話題となった。",
+          "公開を受けてタイムライン上では、野獣邸の天気に関する投稿などnorthらしいネタ的な反応が挙がったほか、APIの取り扱いについて「悪用しない方がいい」と注意を促す投稿も見られた。",
+          "自由度が高く基準も緩い環境ゆえに、個人によるAPI公開への関心とともに、悪用リスクを意識する声も出ている。"
+        ]
+      },
+      {
+        id: "2106643116973886973",
+        date: "2026-10-04 16:10",
+        month: "2026-10",
+        category: "コミュニティ",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 2,
+        retweetCount: 0,
+        title: "「真実社会日本人コミュニティ三周年記念」がタイムラインで話題に",
+        lead: "10月4日夕方、「真実社会日本人コミュニティ三周年記念」というワードがnorthのタイムライン上で注目を集めている。",
+        tags: ["トレンド", "ネタ"],
+        paragraphs: [
+          "10月4日午後4時すぎ、northのタイムライン上で「真実社会日本人コミュニティ三周年記念」に関する話題が取り上げられた。",
+          "特徴的な名称と三周年という節目に興味を引かれたユーザーらが反応し、日曜夕方のタイムラインで言及が見られた。"
+        ]
+      },
+      {
+        id: "2106347696276111969",
+        date: "2026-10-03 20:36",
+        month: "2026-10",
+        category: "コミュニティ",
+        isBreaking: false,
+        isLead: false,
+        likeCount: 14,
+        retweetCount: 3,
+        title: "「10月勢」がじわじわと増加中、新規登録者の流入に注目集まる",
+        lead: "10月に入り、SNS「north」へ新たに登録する「10月勢」がじわじわと増えている。タイムラインでは14件のいいねと3件のリポストが集まった。",
+        tags: ["新規ユーザー", "トレンド"],
+        paragraphs: [
+          "10月3日夜、SNS「north」において10月から利用を始めた新規ユーザー、いわゆる「10月勢」がじわじわと増加していることが話題となっている。",
+          "規制基準の緩さや独特のノリに惹かれて流入する動きが見られ、この投稿には14件のいいねと3件のリポストが寄せられるなど高い反応を記録した。",
+          "新規参加者の増加によってタイムラインの活気がさらに高まっており、既存ユーザーの間でも今後の盛り上がりに注目が集まっている。"
+        ]
+      }
+    ];
+
+    const CATEGORIES = [
+      "トップ",
+      "速報",
+      "運営・システム",
+      "凍結・騒動",
+      "コミュニティ",
+      "お知らせ"
+    ];
+  const MONTHS = [
+      { key: "2026-12", label: "2026年12月" },
+      { key: "2026-11", label: "2026年11月" },
+      { key: "2026-10", label: "2026年10月" }
+    ];
+
+    const state = {
+      category: "トップ",
+      month: "",
+      query: "",
+      tag: "",
+      articleId: null,
+      breakingIndex: 0
+    };
+
+    const breakingArticles = ARTICLES.filter(a => a.isBreaking);
+    let breakingTimer = null;
+
+    const el = {
+      logoLink: document.getElementById("logo-link"),
+      searchForm: document.getElementById("search-form"),
+      searchInput: document.getElementById("search-input"),
+      navList: document.getElementById("nav-list"),
+      breakingLink: document.getElementById("breaking-link"),
+      breakingTime: document.getElementById("breaking-time"),
+      breakingPrev: document.getElementById("breaking-prev"),
+      breakingNext: document.getElementById("breaking-next"),
+      listView: document.getElementById("list-view"),
+      detailView: document.getElementById("detail-view"),
+      filterBanner: document.getElementById("filter-banner"),
+      filterBannerText: document.getElementById("filter-banner-text"),
+      filterResetBtn: document.getElementById("filter-reset-btn"),
+      majorSection: document.getElementById("major-section"),
+      majorUpdated: document.getElementById("major-updated"),
+      leadArticleContainer: document.getElementById("lead-article-container"),
+      topicsList: document.getElementById("topics-list"),
+      listSectionTitle: document.getElementById("list-section-title"),
+      listCount: document.getElementById("list-count"),
+      newsList: document.getElementById("news-list"),
+      rankingList: document.getElementById("ranking-list"),
+      archiveList: document.getElementById("archive-list")
+    };
+
+    /**
+     * 日付の短縮表記（例: 2026-12-14 15:19 -> 12/14 15:19）
+     */
+    function formatShortDate(dateStr) {
+      return dateStr.slice(5).replace("-", "/");
+    }
+
+    /**
+     * 速報ティッカーの描画・切り替え
+     */
+    function renderBreakingTicker() {
+      if (breakingArticles.length === 0) return;
+      const item = breakingArticles[state.breakingIndex];
+      el.breakingLink.textContent = item.title;
+      el.breakingLink.href = `#id=${item.id}`;
+      el.breakingLink.onclick = (e) => {
+        e.preventDefault();
+        openArticle(item.id);
+      };
+      el.breakingTime.textContent = formatShortDate(item.date);
+    }
+
+    function stepBreaking(delta) {
+      if (breakingArticles.length === 0) return;
+      state.breakingIndex = (state.breakingIndex + delta + breakingArticles.length) % breakingArticles.length;
+      renderBreakingTicker();
+    }
+
+    function startBreakingTimer() {
+      if (breakingTimer) clearInterval(breakingTimer);
+      breakingTimer = setInterval(() => stepBreaking(1), 6000);
+    }
+
+    /**
+     * グローバルナビゲーション
+     */
+    function renderNav() {
+      el.navList.innerHTML = CATEGORIES.map(cat => {
+        const isActive = !state.articleId && !state.month && !state.query && !state.tag && state.category === cat;
+        return `
+          <li class="nav-item">
+            <button type="button" class="nav-link ${isActive ? "is-active" : ""}" data-cat="${cat}">
+              ${cat}
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      el.navList.querySelectorAll(".nav-link").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          state.month = "";
+          state.query = "";
+          state.tag = "";
+          state.articleId = null;
+          el.searchInput.value = "";
+          updateHashTop();
+          renderAll();
+          window.scrollTo(0, 0);
+        });
+      });
+    }
+
+    /**
+     * フィルタリング済み記事一覧を取得
+     */
+    function getFilteredArticles() {
+      return ARTICLES.filter(article => {
+        if (state.category !== "トップ" && article.category !== state.category) {
+          return false;
+        }
+        if (state.month && article.month !== state.month) {
+          return false;
+        }
+        if (state.tag && !article.tags.includes(state.tag)) {
+          return false;
+        }
+        if (state.query) {
+          const q = state.query.toLowerCase();
+          const inTitle = article.title.toLowerCase().includes(q);
+          const inLead = article.lead.toLowerCase().includes(q);
+          const inTags = article.tags.some(t => t.toLowerCase().includes(q));
+          const inBody = article.paragraphs.some(p => p.toLowerCase().includes(q));
+          if (!inTitle && !inLead && !inTags && !inBody) return false;
+        }
+        return true;
+      });
+    }
+
+    /**
+     * 一覧・トップビューの描画
+     */
+    function renderListView() {
+      el.listView.style.display = "block";
+      el.detailView.classList.remove("is-visible");
+
+      const isDefaultTop = state.category === "トップ" && !state.month && !state.query && !state.tag;
+      const filtered = getFilteredArticles();
+
+      // 絞り込みバナー
+      if (state.query) {
+        el.filterBanner.classList.add("is-visible");
+        el.filterBannerText.textContent = `検索結果：「${state.query}」（${filtered.length}件）`;
+      } else if (state.month) {
+        const mObj = MONTHS.find(m => m.key === state.month);
+        el.filterBanner.classList.add("is-visible");
+        el.filterBannerText.textContent = `月別アーカイブ：${mObj ? mObj.label : state.month}（${filtered.length}件）`;
+      } else if (state.tag) {
+        el.filterBanner.classList.add("is-visible");
+        el.filterBannerText.textContent = `タグ「#${state.tag}」の記事一覧（${filtered.length}件）`;
+      } else {
+        el.filterBanner.classList.remove("is-visible");
+      }
+
+      // トップ画面のみ「主要ニュース」を表示
+      if (isDefaultTop) {
+        el.majorSection.style.display = "block";
+        el.majorUpdated.textContent = `最終更新 ${ARTICLES[0].date} JST`;
+
+        const lead = ARTICLES.find(a => a.isLead) || ARTICLES[0];
+        const topics = ARTICLES.filter(a => a.id !== lead.id).slice(0, 6);
+
+        el.leadArticleContainer.innerHTML = `
+          <article class="lead-article">
+            <h3 class="lead-title">
+              <a href="#id=${lead.id}" class="js-open-article" data-id="${lead.id}">${lead.title}</a>
+            </h3>
+            <p class="lead-summary">${lead.lead}</p>
+            <div class="meta-row">
+              <span class="${lead.isBreaking ? "meta-cat-breaking" : "meta-cat"}">${lead.category}</span>
+              <span>${lead.date} JST</span>
+              <span>いいね ${lead.likeCount} / RT ${lead.retweetCount}</span>
+            </div>
+          </article>
+        `;
+
+        el.topicsList.innerHTML = topics.map(item => `
+          <li class="topics-item">
+            <a href="#id=${item.id}" class="topics-link js-open-article" data-id="${item.id}">
+              <span class="topics-title-wrap">
+                <span class="topics-bullet">■</span>
+                <span>${item.title}</span>
+                ${item.isBreaking ? `<span class="topics-badge">速報</span>` : ""}
+              </span>
+              <span class="topics-time">${formatShortDate(item.date)}</span>
+            </a>
+          </li>
+        `).join("");
+      } else {
+        el.majorSection.style.display = "none";
+      }
+
+      // 一覧見出し
+      if (state.month) {
+        const mObj = MONTHS.find(m => m.key === state.month);
+        el.listSectionTitle.textContent = `${mObj ? mObj.label : state.month}の記事`;
+      } else if (state.category !== "トップ") {
+        el.listSectionTitle.textContent = `${state.category}の記事一覧`;
+      } else {
+        el.listSectionTitle.textContent = "新着記事一覧";
+      }
+      el.listCount.textContent = `${filtered.length}件`;
+
+      if (filtered.length === 0) {
+        el.newsList.innerHTML = `<div class="empty-state">該当する記事は見つかりませんでした。</div>`;
+      } else {
+        el.newsList.innerHTML = filtered.map(article => `
+          <article class="news-item">
+            <h3 class="news-title">
+              <a href="#id=${article.id}" class="js-open-article" data-id="${article.id}">${article.title}</a>
+            </h3>
+            <div class="meta-row">
+              <span class="${article.isBreaking ? "meta-cat-breaking" : "meta-cat"}">${article.category}</span>
+              <span>${article.date} JST</span>
+              <span>いいね ${article.likeCount} / RT ${article.retweetCount}</span>
+            </div>
+            <p class="news-lead">${article.lead}</p>
+          </article>
+        `).join("");
+      }
+
+      bindArticleLinks(el.listView);
+    }
+
+    /**
+     * 関連記事を自動抽出（共通タグ数 → 同カテゴリ → 日付順）
+     */
+    function getRelatedArticles(target) {
+      return ARTICLES
+        .filter(a => a.id !== target.id)
+        .map(a => {
+          const sharedTags = a.tags.filter(t => target.tags.includes(t)).length;
+          const sameCat = a.category === target.category ? 1 : 0;
+          return { article: a, score: sharedTags * 3 + sameCat };
+        })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 4)
+        .map(item => item.article);
+    }
+
+    /**
+     * 本文中のURLをリンク化
+     */
+    function linkifyText(text) {
+      return text.replace(
+        /(https?:\/\/[^\s）]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+      );
+    }
+
+    /**
+     * 記事詳細ビューの描画
+     */
+    function renderDetailView(id) {
+      const article = ARTICLES.find(a => a.id === id);
+      if (!article) {
+        state.articleId = null;
+        renderListView();
+        return;
+      }
+
+      el.listView.style.display = "none";
+      el.detailView.classList.add("is-visible");
+
+      const related = getRelatedArticles(article);
+      const bodyHtml = article.paragraphs.map(p => `<p>${linkifyText(p)}</p>`).join("");
+      const updateHtml = article.updateNote ? `
+        <div class="article-update-box">
+          <span class="article-update-label">${article.updateNote.time}</span>
+          <div>${linkifyText(article.updateNote.text)}</div>
+        </div>
+      ` : "";
+
+      el.detailView.innerHTML = `
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="#top" id="bc-top">トップ</a>
+          <span class="breadcrumb-sep">&gt;</span>
+          <a href="#top" id="bc-cat">${article.category}</a>
+        </nav>
+
+        <header class="article-header">
+          <h1 class="article-title">${article.title}</h1>
+          <div class="article-meta-bar">
+            <div class="meta-row">
+              <span class="${article.isBreaking ? "meta-cat-breaking" : "meta-cat"}">${article.category}</span>
+              <time>${article.date} JST</time>
+            </div>
+            <button type="button" id="copy-link-btn" class="copy-btn">記事URLをコピー</button>
+          </div>
+        </header>
+
+        <div class="article-body">
+          ${bodyHtml}
+          ${updateHtml}
+        </div>
+
+        <div class="source-meta">
+          <div class="source-meta-title">元投稿情報（@north_news）</div>
+          <div class="source-meta-list">
+            <span>投稿ID：${article.id}</span>
+            <span>投稿日時：${article.date} JST</span>
+            <span>いいね：${article.likeCount}</span>
+            <span>リポスト：${article.retweetCount}</span>
+          </div>
+        </div>
+
+        <div class="article-tags">
+          <span class="article-tags-label">タグ：</span>
+          ${article.tags.map(t => `<button type="button" class="tag-btn js-tag-filter" data-tag="${t}">#${t}</button>`).join("")}
+        </div>
+
+        <section class="related-section">
+          <h2 class="related-heading">関連記事</h2>
+          <ul class="related-list">
+            ${related.map(rel => `
+              <li class="related-item">
+                <a href="#id=${rel.id}" class="related-link js-open-article" data-id="${rel.id}">
+                  <span>${rel.title}</span>
+                  <span class="related-date">${rel.date}</span>
+                </a>
+              </li>
+            `).join("")}
+          </ul>
+        </section>
+
+        <div class="back-top-wrap">
+          <a href="#top" id="back-top-link" class="back-top-link">&laquo; 記事一覧に戻る</a>
+        </div>
+      `;
+
+      document.getElementById("bc-top").addEventListener("click", (e) => {
+        e.preventDefault();
+        goTop();
+      });
+
+      document.getElementById("bc-cat").addEventListener("click", (e) => {
+        e.preventDefault();
+        state.category = article.category;
+        state.month = "";
+        state.query = "";
+        state.tag = "";
+        state.articleId = null;
+        updateHashTop();
+        renderAll();
+        window.scrollTo(0, 0);
+      });
+
+      document.getElementById("back-top-link").addEventListener("click", (e) => {
+        e.preventDefault();
+        goTop();
+      });
+
+      const copyBtn = document.getElementById("copy-link-btn");
+      copyBtn.addEventListener("click", () => {
+        copyToClipboard(window.location.href);
+        copyBtn.textContent = "コピーしました";
+        setTimeout(() => {
+          copyBtn.textContent = "記事URLをコピー";
+        }, 1800);
+      });
+
+      el.detailView.querySelectorAll(".js-tag-filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.tag = btn.dataset.tag;
+          state.category = "トップ";
+          state.month = "";
+          state.query = "";
+          state.articleId = null;
+          el.searchInput.value = "";
+          updateHashTop();
+          renderAll();
+          window.scrollTo(0, 0);
+        });
+      });
+
+      bindArticleLinks(el.detailView);
+    }
+
+    /**
+     * サイドバー：注目記事ランキング（likeCount + retweetCount スコア順）
+     */
+    function renderRanking() {
+      const ranked = [...ARTICLES]
+        .sort((a, b) => {
+          const scoreDiff = (b.likeCount + b.retweetCount) - (a.likeCount + a.retweetCount);
+          if (scoreDiff !== 0) return scoreDiff;
+          return b.likeCount - a.likeCount;
+        })
+        .slice(0, 6);
+
+      el.rankingList.innerHTML = ranked.map((article, i) => `
+        <li class="ranking-item">
+          <a href="#id=${article.id}" class="ranking-link js-open-article" data-id="${article.id}">
+            <span class="ranking-num ${i < 3 ? "is-top" : ""}">${i + 1}</span>
+            <span class="ranking-text">
+              <span>${article.title}</span>
+              <span class="ranking-score">いいね ${article.likeCount} / RT ${article.retweetCount}</span>
+            </span>
+          </a>
+        </li>
+      `).join("");
+
+      bindArticleLinks(el.rankingList);
+    }
+
+    /**
+     * サイドバー：月別アーカイブ
+     */
+    function renderArchives() {
+      el.archiveList.innerHTML = MONTHS.map(m => {
+        const count = ARTICLES.filter(a => a.month === m.key).length;
+        const isActive = !state.articleId && state.month === m.key;
+        return `
+          <li class="archive-item">
+            <button type="button" class="archive-btn ${isActive ? "is-active" : ""}" data-month="${m.key}">
+              <span>${m.label}</span>
+              <span class="archive-count">${count}件</span>
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      el.archiveList.querySelectorAll(".archive-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.month = btn.dataset.month;
+          state.category = "トップ";
+          state.query = "";
+          state.tag = "";
+          state.articleId = null;
+          el.searchInput.value = "";
+          updateHashTop();
+          renderAll();
+          window.scrollTo(0, 0);
+        });
+      });
+    }
+
+    /**
+     * 記事リンクのクリックイベントを設定
+     */
+    function bindArticleLinks(root) {
+      root.querySelectorAll(".js-open-article").forEach(link => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          openArticle(link.dataset.id);
+        });
+      });
+    }
+
+    function openArticle(id) {
+      state.articleId = id;
+      window.location.hash = `id=${id}`;
+      renderAll();
+      window.scrollTo(0, 0);
+    }
+
+    function goTop() {
+      state.category = "トップ";
+      state.month = "";
+      state.query = "";
+      state.tag = "";
+      state.articleId = null;
+      el.searchInput.value = "";
+      updateHashTop();
+      renderAll();
+      window.scrollTo(0, 0);
+    }
+
+    function updateHashTop() {
+      if (window.location.hash && window.location.hash !== "#top") {
+        window.location.hash = "top";
+      }
+    }
+
+    /**
+     * クリップボードコピー（iFrame互換）
+     */
+    function copyToClipboard(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        // コピー失敗時は無視
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * URL（?id=... または #id=...）から記事IDを同期
+     */
+    function syncFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const queryId = params.get("id");
+      const hash = window.location.hash;
+
+      if (hash.startsWith("#id=")) {
+        state.articleId = hash.replace("#id=", "");
+      } else if (queryId && !hash) {
+        state.articleId = queryId;
+      } else {
+        state.articleId = null;
+      }
+      renderAll();
+    }
+
+    function renderAll() {
+      renderNav();
+      renderArchives();
+      if (state.articleId) {
+        renderDetailView(state.articleId);
+      } else {
+        renderListView();
+      }
+    }
+
+    function init() {
+      renderBreakingTicker();
+      startBreakingTimer();
+      renderRanking();
+
+      el.breakingPrev.addEventListener("click", () => {
+        stepBreaking(-1);
+        startBreakingTimer();
+      });
+
+      el.breakingNext.addEventListener("click", () => {
+        stepBreaking(1);
+        startBreakingTimer();
+      });
+
+      el.logoLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        goTop();
+      });
+
+      el.searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.query = el.searchInput.value.trim();
+        state.category = "トップ";
+        state.month = "";
+        state.tag = "";
+        state.articleId = null;
+        updateHashTop();
+        renderAll();
+      });
+
+      el.filterResetBtn.addEventListener("click", goTop);
+
+      window.addEventListener("hashchange", syncFromUrl);
+      syncFromUrl();
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
