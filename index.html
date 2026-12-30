@@ -582,29 +582,7 @@
       color: #555555;
     }
 
-    /* 関連リンク・お知らせボックス */
-    .side-plain-list {
-      border-top: 1px solid #e2e5e9;
-    }
-
-    .side-plain-item {
-      border-bottom: 1px solid #e2e5e9;
-      padding: 9px 2px;
-      font-size: 13px;
-    }
-
-    .side-plain-item a {
-      color: #1a365d;
-      font-weight: 600;
-    }
-
-    .side-note-desc {
-      display: block;
-      font-size: 12px;
-      color: #555555;
-      margin-top: 2px;
-    }
-
+    /* NORTH NEWSについて */
     .notice-box {
       background-color: #f6f7f8;
       border: 1px solid #e2e5e9;
@@ -892,7 +870,7 @@
     <div class="container header-inner">
       <a href="#top" id="logo-link" class="site-logo">
         <span class="site-logo-main">NORTH NEWS</span>
-        <span class="site-logo-sub">north内の仕様変更・凍結・コミュニティ動向</span>
+        <span class="site-logo-sub">SNS「north」の出来事を伝えるニュースメディア</span>
       </a>
 
       <div class="header-right">
@@ -982,23 +960,12 @@
             <ul id="archive-list" class="archive-list"></ul>
           </section>
 
-          <!-- 関連リンク -->
+          <!-- NORTH NEWSについて -->
           <section class="side-box">
-            <h2 class="side-heading">関連リンク</h2>
-            <ul class="side-plain-list">
-              <li class="side-plain-item">
-                <a href="https://w.atwiki.jp/north-matome/" target="_blank" rel="noopener noreferrer">northまとめWiki（アットウィキ）</a>
-                <span class="side-note-desc">有志により作成されたnorth関連のまとめサイト</span>
-              </li>
-            </ul>
-          </section>
-
-          <!-- サイト概要 -->
-          <section class="side-box">
-            <h2 class="side-heading">サイト概要</h2>
+            <h2 class="side-heading">NORTH NEWSについて</h2>
             <div class="notice-box">
-              <p>当サイトはSNS「north」内で起きた出来事を、アカウント <strong>@north_news</strong>（旧 @northnews）の投稿ログをもとに記録するDBなしの静的ニュースアーカイブです。</p>
-              <p>各記事は投稿当時の状況をもとにリアルタイム形式でまとめています。情報の訂正等はnorth上のアカウントまでご連絡ください。</p>
+              <p>SNS「north」内で起きた出来事やトレンド、運営の動向などを記録・発信しています。</p>
+              <p>公式アカウント：<strong>@north_news</strong>（旧 @northnews）</p>
             </div>
           </section>
         </aside>
@@ -1362,12 +1329,11 @@
         likeCount: 3,
         retweetCount: 0,
         title: "【速報】northのWikiが作成される",
-        lead: "10月11日夜、SNS「north」の出来事や用語をまとめたWiki（atwiki）が作成されたことが確認された。",
+        lead: "10月11日夜、SNS「north」の出来事や用語をまとめたWikiが作成されたことが確認された。",
         tags: ["Wiki", "コミュニティ"],
         paragraphs: [
-          "10月11日午後11時ごろ、SNS「north」に関する用語や出来事、アカウント情報などをまとめるWikiページ（https://w.atwiki.jp/north-matome/）が作成されたことが明らかになった。",
-          "10月に入って新規ユーザーが増え、タイムライン上の内輪ネタや出来事も多様化するなか、north独自の文化や経緯を記録する拠点として注目を集めている。",
-          "WikiのURLは当サイトのサイドバー「関連リンク」からも参照可能としている。"
+          "10月11日午後11時ごろ、SNS「north」に関する用語や出来事、アカウント情報などをまとめるWikiページが新たに作成されたことが明らかになった。",
+          "10月に入って新規ユーザーが増え、タイムライン上の内輪ネタや出来事も多様化するなか、north独自の文化や経緯を記録する拠点として注目を集めている。"
         ],
         updateNote: {
           time: "2026-10-11 23:05 注記（元投稿ID: 2109284276410256900 / いいね: 2）",
@@ -2046,6 +2012,7 @@
       el.filterResetBtn.addEventListener("click", goTop);
 
       window.addEventListener("hashchange", syncFromUrl);
+      window.addEventListener("popstate", syncFromUrl);
       syncFromUrl();
     }
 
