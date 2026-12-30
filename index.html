@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NORTH NEWS - SNS「north」ニュースまとめ</title>
+  <title>NORTH NEWS</title>
+  <meta name="description" content="SNS「north」内の出来事や話題、運営動向などをまとめて伝えるニュースサイトです。">
+  <meta property="og:title" content="NORTH NEWS">
   <style>
     /* =========================================================================
        基本リセット・タイポグラフィ
@@ -1506,6 +1508,66 @@
     }
 
     /**
+     * 記事本文の段落配列を取得（paragraphs配列とbody改行文字列の両方に対応）
+     */
+    function getArticleParagraphs(article) {
+      if (Array.isArray(article.paragraphs) && article.paragraphs.length > 0) {
+        return article.paragraphs;
+      }
+      if (typeof article.body === "string" && article.body.trim() !== "") {
+        return article.body
+          .split(/\r?\n/)
+          .map(line => line.trim())
+          .filter(line => line.length > 0);
+      }
+      return [];
+    }
+
+    /**
+     * 表示状態に応じて <title> / og:title / description を動的に更新
+     */
+    function updatePageMeta() {
+      const baseTitle = "NORTH NEWS";
+      const defaultDesc = "SNS「north」内の出来事や話題、運営動向などをまとめて伝えるニュースサイトです。";
+      let pageTitle = baseTitle;
+      let pageDesc = defaultDesc;
+
+      if (state.articleId) {
+        const article = ARTICLES.find(a => a.id === state.articleId);
+        if (article) {
+          pageTitle = `${article.title} - ${baseTitle}`;
+          pageDesc = article.lead || getArticleParagraphs(article)[0] || defaultDesc;
+        }
+      } else if (state.query) {
+        pageTitle = `「${state.query}」の検索結果 - ${baseTitle}`;
+        pageDesc = `NORTH NEWSにおける「${state.query}」の検索結果一覧です。`;
+      } else if (state.month) {
+        const [year, month] = state.month.split("-");
+        const monthLabel = (year && month) ? `${year}年${Number(month)}月` : state.month;
+        pageTitle = `${monthLabel} - ${baseTitle}`;
+        pageDesc = `NORTH NEWSの${monthLabel}の記事一覧です。`;
+      } else if (state.tag) {
+        pageTitle = `#${state.tag} - ${baseTitle}`;
+        pageDesc = `NORTH NEWSのタグ「#${state.tag}」に関する記事一覧です。`;
+      } else if (state.category && state.category !== "トップ") {
+        pageTitle = `${state.category} - ${baseTitle}`;
+        pageDesc = `NORTH NEWSの「${state.category}」カテゴリの記事一覧です。`;
+      }
+
+      document.title = pageTitle;
+
+      const ogTitleEl = document.querySelector('meta[property="og:title"]');
+      if (ogTitleEl) {
+        ogTitleEl.setAttribute("content", pageTitle);
+      }
+
+      const descEl = document.querySelector('meta[name="description"]');
+      if (descEl) {
+        descEl.setAttribute("content", pageDesc);
+      }
+    }
+
+    /**
      * 速報ティッカーの描画・切り替え
      */
     function renderBreakingTicker() {
@@ -1580,7 +1642,7 @@
           const inTitle = article.title.toLowerCase().includes(q);
           const inLead = article.lead.toLowerCase().includes(q);
           const inTags = article.tags.some(t => t.toLowerCase().includes(q));
-          const inBody = article.paragraphs.some(p => p.toLowerCase().includes(q));
+          const inBody = getArticleParagraphs(article).some(p => p.toLowerCase().includes(q));
           if (!inTitle && !inLead && !inTags && !inBody) return false;
         }
         return true;
@@ -1723,7 +1785,7 @@
       el.detailView.classList.add("is-visible");
 
       const related = getRelatedArticles(article);
-      const bodyHtml = article.paragraphs.map(p => `<p>${linkifyText(p)}</p>`).join("");
+      const bodyHtml = getArticleParagraphs(article).map(p => `<p>${linkifyText(p)}</p>`).join("");
       const updateHtml = article.updateNote ? `
         <div class="article-update-box">
           <span class="article-update-label">${article.updateNote.time}</span>
@@ -1976,6 +2038,7 @@
       } else {
         renderListView();
       }
+      updatePageMeta();
     }
 
     function init() {
